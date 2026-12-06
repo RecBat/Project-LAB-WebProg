@@ -294,3 +294,31 @@ a.page-item:hover { background: var(--pastel-main);}
         justify-content: center;
     }
 }
+
+.form-box { border: 1px solid var(--border); }
+.form-box h2 { text-align: center; margin-bottom: 4px; }
+.form-box .muted { display: block; text-align: center; margin-bottom: 16px; }
+.form-box form + .muted { margin-top: 16px; margin-bottom: 0; }
+
+.detail img {
+    max-height: 480px;
+    object-fit: contain;
+    background: var(--white);
+}
+
+.card img, .product-card img { object-fit: contain; }
+
+.container:has(> .form-box:not(.form-wide)) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.container:has(> .form-box:not(.form-wide)) > .form-box,
+.container:has(> .form-box:not(.form-wide)) > .alert {
+    width: 100%;
+    max-width: 440px;
+}
+
+.search-form + .muted { margin-bottom: 12px; }
