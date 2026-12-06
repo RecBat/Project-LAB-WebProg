@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 class HomeController extends Controller
 {
     public function index(){
-        $products = Product::with('category')->get();
+        $products = Product::with('category')->paginate(10);
         return view('home', compact('products'));
     }
 }

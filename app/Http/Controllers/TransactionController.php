@@ -75,7 +75,7 @@ class TransactionController extends Controller
 
     public function history(){
         $transactions = TransactionHeader::where('user_id', Auth::id())
-            ->orderBy('date', 'desc')->orderBy('id', 'desc')->get();
+            ->orderBy('date', 'desc')->orderBy('id', 'desc')->paginate(10);
         return view('transactions.history', compact('transactions'));
     }
 }

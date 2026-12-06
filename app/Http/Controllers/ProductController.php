@@ -23,7 +23,8 @@ class ProductController extends Controller
             }
 
             Cookie::queue('last_search', $request->search, 60*24*30);
-            $products = Product::with('category')->where('name', 'like', '%'.$request->search.'%')->get();
+            $products = Product::with('category')->where('name', 'like', '%'.$request->search.'%')
+                ->paginate(10)->withQueryString();
         }
         
         return view('products.search', compact('products'));
@@ -35,7 +36,7 @@ class ProductController extends Controller
     }
 
     public function manage(){
-        $products = Product::with('category')->get();
+        $products = Product::with('category')->paginate(10);
         return view('admin.products.index', compact('products'));
     }
 
