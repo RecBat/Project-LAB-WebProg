@@ -196,6 +196,7 @@ h2 { margin-bottom: 16px; }
     box-shadow: 0 2px 8px var(--shadow);
 }
 .form-wide { max-width: 640px; margin: 0;}
+.form-full { max-width: 100%; }
 .form-group { margin-bottom: 16px; }
 .form-group label {
     display: block;
@@ -260,6 +261,7 @@ td img { height: 48px; }
 .detail img { width: 360px; max-width: 100%; border-radius: 12px; }
 .detail-info { flex: 1; min-width: 260px; }
 .detail-info p { margin-bottom: 8px; }
+.receipt-info { margin-bottom: 24px;}
 .two-col { display: grid; grid-template-columns: 1fr 2fr; gap: 24px;}
 
 .pagination {
@@ -282,6 +284,26 @@ a.page-item:hover { background: var(--pastel-main);}
 .page-item.active { background: var(--pastel-hover); border-color: var(--pastel-hover);}
 .page-item.disabled { background: var(--gray-light); color: var(--text-muted);}
 
+.image-edit {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.image-edit img {
+    width: 160px;
+    height: 200px;
+    object-fit: contain;
+    background: var(--gray-light);
+    border-radius: 8px;
+}
+
+.image-edit input {flex: 1;}
+.form-box .image-edit .muted {
+    text-align: left;
+    margin-bottom: 8px;
+}
+
 @media (max-width: 727px){
     .two-col {grid-template-columns: 1fr;}
     .navbar {
@@ -293,6 +315,7 @@ a.page-item:hover { background: var(--pastel-main);}
         flex-wrap: wrap;
         justify-content: center;
     }
+    .image-edit { flex-direction: column; }
 }
 
 .form-box { border: 1px solid var(--border); }
@@ -322,3 +345,30 @@ a.page-item:hover { background: var(--pastel-main);}
 }
 
 .search-form + .muted { margin-bottom: 12px; }
+
+.cart-total { font-size: 18px; font-weight: bold; }
+.cart-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.cart-update-form { display: flex; gap: 8px;}
+.cart-update-form input { width: 100px; }
+
+.empty-message {
+    padding: 16px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+.checkout-form { max-width: 640px;}
+.checkout-form label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.checkout-form textarea { margin-bottom: 16px;}
+.cart-total { margin-bottom: 16px;}
+.cart-footer .cart-total { margin-bottom: 0; }

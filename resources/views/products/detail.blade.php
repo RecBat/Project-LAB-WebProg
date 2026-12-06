@@ -21,7 +21,7 @@
                 @if (auth()->user()->role === 'member')
                     <form method="POST" action="{{ route('cart.add', $product) }}" class="inline-form">
                         @csrf
-                        <input type="number" name="qty" value="1" min="1" max="{{ $product->stock }}">
+                        <input type="number" name="qty" value="1">
                         <button type="submit" class="btn btn-primary">Add to Cart</button>
                     </form>
                 @endif

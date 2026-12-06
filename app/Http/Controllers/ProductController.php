@@ -6,7 +6,7 @@ use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Validator;
 
 class ProductController extends Controller
@@ -59,14 +59,17 @@ class ProductController extends Controller
             return back()->withErrors($validator)->withInput();
         }
 
-        $path = $request->file('image')->store('products', 'public');
+        $file = $request->file('image');
+        $name = uniqid().'.'.$file->getClientOriginalExtension();
+        $file->move(public_path('products'), $name);
+
         Product::create([
             'category_id' => $request->category_id,
             'name' => $request->name,
             'description' => $request->description,
             'price' => $request->price,
             'stock' => $request->stock,
-            'image' => $path
+            'image' => 'products/'.$name
         ]);
         return redirect()->route('products.manage')->with('success', 'Product created successfully.');
     }
@@ -101,8 +104,11 @@ class ProductController extends Controller
         ];
 
         if($request->hasFile('image')){
-            Storage::disk('public')->delete($product->image);
-            $data['image'] = $request->file('image')->store('products', 'public');
+            File::delete(public_path($product->image));
+            $file = $request->file('image');
+            $name = uniqid().'.'.$file->getClientOriginalExtension();
+            $file->move(public_path('products'), $name);
+            $data['image'] = 'products/'.$name;
         }
 
         $product->update($data);

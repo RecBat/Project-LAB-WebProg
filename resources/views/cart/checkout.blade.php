@@ -31,8 +31,8 @@
     <form method="POST" action="{{ route('checkout.process') }}" class="checkout-form">
         @csrf
 
-        <label for="shipping_address">Shipping Address</label>
-        <textarea id="shipping_address" name="shipping_address" rows="3">{{ old('shipping_address', auth()->user()->address) }}</textarea>
+        <label for="address">Shipping Address</label>
+        <textarea id="address" name="address" rows="3">{{ old('address', auth()->user()->address) }}</textarea>
 
         <button type="submit" class="btn">Process Checkout</button>
     </form>

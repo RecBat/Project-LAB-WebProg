@@ -26,8 +26,7 @@
                         <td>
                             <form method="POST" action="{{ route('cart.update', $cart->id) }}" class="cart-update-form">
                                 @csrf
-                                <input type="number" name="qty" value="{{ $cart->qty }}"
-                                       min="1" max="{{ $cart->product->stock }}">
+                                <input type="number" name="qty" value="{{ $cart->qty }}">
                                 <button type="submit" class="btn">Update</button>
                             </form>
                         </td>

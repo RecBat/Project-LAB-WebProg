@@ -25,7 +25,7 @@ class CategoryController extends Controller
         Category::create([
             'name' => $request->name
         ]);
-        return redirect()->route('categories');
+        return redirect()->route('categories')->with('success', 'Category created successfully.');
     }
 
     public function update(Request $request, $id){
@@ -40,6 +40,6 @@ class CategoryController extends Controller
         Category::findOrFail($id)->update([
             'name' => $request->name
         ]);
-        return redirect()->route('categories');
+        return redirect()->route('categories')->with('success', 'Category updated successfully.');
     }
 }

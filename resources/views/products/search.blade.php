@@ -24,6 +24,7 @@
                             <div class="card-title">{{ $product->name }}</div>
                             <span class="muted">{{ $product->category->name }}</span>
                             <strong>Rp {{ number_format($product->price, 0, ',', '.') }}</strong>
+                            <span>Stock: {{ $product->stock }}</span>
 
                             <div class="card-actions">
                                 <a href="{{ route('products.show', $product) }}" class="btn btn-primary btn-block">Detail</a>
