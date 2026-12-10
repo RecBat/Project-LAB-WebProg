@@ -37,7 +37,7 @@
             <label>Image</label>
             <div class="image-edit">
                 <img src="{{ asset($product->image) }}" alt="{{ $product->name }}">
-                <div class="image-edit-input">
+                <div>
                     <span class="muted">Leave empty to keep the current image</span>
                     <input type="file" name="image">
                 </div>

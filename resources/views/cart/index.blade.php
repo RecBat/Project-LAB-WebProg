@@ -8,7 +8,7 @@
     @if ($carts->isEmpty())
         <div class="empty-message">Cart is empty.</div>
     @else
-        <table class="cart-table">
+        <table>
             <thead>
                 <tr>
                     <th>Product</th>

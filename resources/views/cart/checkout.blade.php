@@ -5,7 +5,7 @@
 
     <h1>Checkout Page</h1>
 
-    <table class="cart-table">
+    <table>
         <thead>
             <tr>
                 <th>Product</th>
